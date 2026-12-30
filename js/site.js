@@ -74,18 +74,6 @@
     return o;
   })();
 
-  /* ------------------------------------------------------------- Intro */
-  const SIGNATURE = [
-    30, 214, 62, 190, 98, 128, 134, 66, 150, 48, 154, 78, 152, 140, 158, 196, 176, 204, 168, 168, 120, 146, 78, 152, 96, 166, 170, 156, 222, 128,
-    258, 74, 262, 40, 244, 40, 232, 92, 232, 162, 246, 200, 270, 190, 296, 160, 322, 146, 306, 146, 288, 172, 296, 202, 324, 200, 338, 172, 326, 148, 340, 156, 374, 140,
-    412, 80, 418, 42, 400, 42, 388, 96, 384, 206, 388, 180, 412, 150, 434, 154, 424, 178, 396, 182, 424, 190, 450, 212, 500, 192, 570, 168
-  ];
-  const ready = () => { root.classList.remove('intro'); $('.hero')?.classList.add('is-in'); };
-  if (root.classList.contains('intro')) {
-    const s = pairs(SIGNATURE); $('#signature').setAttribute('d', M(s[0]) + curve(s));
-    setTimeout(() => { $('.intro-cover svg').style.opacity = 0; }, 1900);
-    setTimeout(ready, 2300);
-  } else ready();
 
   /* ------------------------------------------------------------ Thread */
   // The badminton shuttlecock in About, as one line inside a 447 by 594 box: two strings, five feathers, then the cork.
@@ -123,6 +111,41 @@
     });
     return P.slice(1).map((q, i) => { const h = (t[i + 1] - t[i]) / 3, p = P[i], [x, y] = slopes; return [p, [p[0] + x[i] * h, p[1] + y[i] * h], [q[0] - x[i + 1] * h, q[1] - y[i + 1] * h], q]; });
   };
+  /* ------------------------------------------------------------- Intro */
+  // "Alok Kumar" without lifting the pen, on a 1475 by 747 sheet with the letters in the middle: smooth inside a run, a pointed turn between runs.
+  const SIGNATURE = [
+    [0, 505, 70, 502, 165, 476, 265, 398, 365, 260, 459, 120], // up the A
+    [459, 120, 426, 290, 392, 440, 346, 522, 280, 548, 228, 514, 272, 450, 376, 410, 466, 386, 530, 318, 574, 236, 580, 206, 564, 214, 534, 290, 506, 380, 500, 446, 520, 470, 552, 450, 588, 404], // down, round for its crossbar, and the l
+    [588, 404, 560, 420, 550, 450, 568, 471, 596, 460, 612, 432, 606, 408, 594, 408, 602, 420, 630, 410, 676, 350, 722, 254, 734, 206, 718, 214, 692, 290, 668, 390, 648, 472], // o, and the k's looped stem
+    [648, 472, 664, 430, 694, 394, 724, 384, 736, 404, 714, 428, 664, 438], [664, 438, 692, 442, 714, 464, 746, 468, 798, 404, 868, 254, 924, 106], // its bowl, then its leg swinging up into the K
+    [924, 106, 864, 290, 794, 470, 722, 640], [722, 640, 802, 500, 902, 340, 1012, 200, 1090, 118], [1090, 118, 1002, 222, 902, 326, 824, 396], [824, 396, 854, 408, 878, 444, 904, 468, 930, 450, 954, 402], // K
+    [954, 402, 930, 440, 936, 470, 964, 456, 998, 402], [998, 402, 974, 440, 980, 470, 1006, 456, 1034, 404], // u
+    [1034, 404, 1010, 470], [1010, 470, 1036, 422, 1058, 402, 1062, 418, 1038, 470], [1038, 470, 1064, 422, 1086, 402, 1090, 418, 1074, 452, 1084, 470, 1116, 456, 1168, 408], // m
+    [1168, 408, 1136, 410, 1116, 446, 1128, 470, 1156, 452, 1182, 404], [1182, 404, 1162, 444, 1170, 470, 1198, 450, 1216, 408, 1226, 390, 1234, 402, 1254, 406, 1246, 436, 1250, 466, 1272, 471, 1324, 456, 1396, 437, 1475, 430] // a, r, and out to the right
+  ];
+  // The runs as one even, flowing line. Every join is eased by the same small amount, so points stay pointed but nothing snaps.
+  const ink = (runs, side) => {
+    const D = []; let last = [-side, 505], run = 0; const step = 2, put = q => { let l = Math.hypot(q[0] - last[0], q[1] - last[1]); while (run + l >= step) { const w = (step - run) / l; last = [last[0] + (q[0] - last[0]) * w, last[1] + (q[1] - last[1]) * w]; D.push(last); l -= step - run; run = 0; } run += l; last = q; };
+    runs.forEach(r => beziers(pairs(r)).forEach(([a, b, c, d]) => { for (let i = 0; i <= 40; i++) { const t = i / 40, v = 1 - t; put([0, 1].map(k => v * v * v * a[k] + 3 * v * v * t * b[k] + 3 * v * t * t * c[k] + t * t * t * d[k])); } })); put([1475 + side, 430 - side * .07]);
+    const soft = (L, w) => { const m = Math.ceil(w * 3), K = Array.from({ length: 2 * m + 1 }, (_, i) => Math.exp(-((i - m) ** 2) / (2 * w * w))), all = K.reduce((a, b) => a + b); return L.map((_, i) => K.reduce((t, k, j) => t + k * L[Math.max(0, Math.min(L.length - 1, i + j - m))], 0) / all); };
+    const X = soft(D.map(q => q[0]), 4), Y = soft(D.map(q => q[1]), 4), P = X.map((x, i) => [x, Y[i]]);
+    // a hand slows into a turn and speeds up along a long stroke
+    const bend = P.map((p, i) => { const a = P[Math.max(0, i - 4)], b = P[Math.min(P.length - 1, i + 4)], t = Math.atan2(p[1] - a[1], p[0] - a[0]) - Math.atan2(b[1] - p[1], b[0] - p[0]); return Math.abs(Math.atan2(Math.sin(t), Math.cos(t))); });
+    const wait = soft(bend.map(b => 1 + 1.5 * b), 14), time = [0], far = [0];
+    for (let i = 1; i < P.length; i++) { time.push(time[i - 1] + wait[i]); far.push(far[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); }
+    return { d: 'M' + P.map(p => p.map(f).join(' ')).join('L'), time: time.map(t => t / time.at(-1)), far: far.map(l => l / far.at(-1)) };
+  };
+  const ready = () => { root.classList.remove('intro'); $('.hero')?.classList.add('is-in'); dispatchEvent(new Event('opened')); };
+  if (root.classList.contains('intro')) {
+    const sheet = $('#signature'), scale = Math.min(sheet.clientWidth / 1475, sheet.clientHeight / 747) || 1, wait = 300, ms = 3000;
+    const { d, time, far } = ink(SIGNATURE, Math.max(0, (sheet.clientWidth / scale - 1475) / 2) + 4), e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); // the line always reaches both edges
+    e.setAttribute('d', d); e.style.strokeWidth = Math.max(1.5, Math.min(2.2, 1.3 + scale)) / scale; sheet.append(e);
+    const len = e.getTotalLength() + 1, n = 150, frames = []; e.style.strokeDasharray = len;
+    for (let i = 0, k = 0; i <= n; i++) { const t = i / n, q = t + Math.sin(2 * Math.PI * t) * -.09; while (k < time.length - 1 && time[k] < q) k++; frames.push({ strokeDashoffset: len * (1 - (i === n ? 1 : i ? far[k] : 0)), visibility: 'visible' }); } // a gentle start and finish
+    e.animate(frames, { duration: ms, delay: wait, fill: 'both' }).onfinish = () => setTimeout(() => { root.classList.add('lifting'); ready(); setTimeout(() => root.classList.remove('lifting'), 800); }, 700); // hold, then the sheet lifts away
+  } else ready();
+
+  /* -------------------------------------------------------- The thread's curves */
   const flow = (P, A, B) => beziers(P, A, B).map(([, c, d, q]) => `C${f(c[0])} ${f(c[1])} ${f(d[0])} ${f(d[1])} ${f(q[0])} ${f(q[1])}`);
   const unit = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
   // The same curve with its tight turns eased out, the way a real thread would settle. "ease" is how far along the line each bend is spread.
@@ -537,7 +560,7 @@
     addEventListener('pagehide', () => { try { sessionStorage.setItem(spot, Math.round(scrollY)); } catch {} });
     if (back && saved > 0) scrollTo({ top: +saved, behavior: 'instant' }); else if (!back && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     start();
-    if (root.matches('.intro')) setTimeout(() => { opening = {}; wake(); }, 2350);
+    if (root.matches('.intro')) addEventListener('opened', () => { opening = {}; wake(); }, { once: true });
     else if (scrollY > 40 || !home) { T = goal(); paint(); } else if (!calm.matches) opening = {};
     follow();
     // Arriving partway down (from a link, or when the browser puts you back): the line is already there, it doesn't race to catch up

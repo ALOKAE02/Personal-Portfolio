@@ -12,10 +12,6 @@ To see it the way visitors will, start a small server in this folder and open ht
 python -m http.server 5180
 ```
 
-## Finish it
-
-One spot in `index.html` is still waiting. Search for `SET UP`, near the top: once the site has an address, put it in front of `img/og.png`. Link previews can't find the picture without it.
-
 ## Change it
 
 The home page is `index.html`. Each project also has its own page in `work/`. All the words are in those five files, in the order you see them.
@@ -56,14 +52,11 @@ They're named at the top of `css/style.css`: black, ivory, orange and two greys.
 
 There's no form service behind it. It opens a message to you in Gmail or in the visitor's own mail app, already filled in, and they press send there. If you sign up for a service later, the place to connect it is the `submit` listener in `js/site.js`.
 
-## Put it online
+## Where it lives
 
-GitHub Pages is free, and Soultied already runs there.
+The site is at [itsalokk.com](https://itsalokk.com), hosted by GitHub Pages from the `main` branch of this repository. Push a change and it's live a minute or two later.
 
-1. In this repository, open Settings, then Pages. Choose "Deploy from a branch", `main`, and the root folder.
-2. After a minute or two the site is at `https://alokae02.github.io/Personal-Portfolio/`. Do the `SET UP` step above with that address and push again.
-
-If you rename the repository to `alokae02.github.io`, the address is just `https://alokae02.github.io/`.
+The domain is registered at GoDaddy. `CNAME` tells GitHub which domain to use, so leave that file where it is. If the address ever changes, update `CNAME` and the three `itsalokk.com` lines near the top of `index.html`.
 
 Your email address is on the page, so it's public as soon as the site is.
 
@@ -92,6 +85,7 @@ js/site.js         the orange line, the racket, the menu and the contact window
 img/               the Soultied room and the share picture
 fonts/             Archivo, IBM Plex Mono and their licenses
 favicon.svg        the icon in the browser tab
+CNAME              the domain, for GitHub Pages
 ```
 
 ## Credits

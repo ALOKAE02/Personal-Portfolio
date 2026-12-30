@@ -111,6 +111,19 @@
     });
     return P.slice(1).map((q, i) => { const h = (t[i + 1] - t[i]) / 3, p = P[i], [x, y] = slopes; return [p, [p[0] + x[i] * h, p[1] + y[i] * h], [q[0] - x[i + 1] * h, q[1] - y[i + 1] * h], q]; });
   };
+  // The headline's second word changes. For each one: how far to move it so its first letter lines up on the left, and where the thread
+  // comes in front of that letter and goes behind it again. The curve itself never changes.
+  const WORDS = { agents: [.066, 62, 8], chatbots: [.036, 67, 30], systems: [.03, 60.5, 36], tools: [.048, 52, 14] };
+  const weave = { products: HERO };
+  for (const [w, [, a, z]] of Object.entries(WORDS)) {
+    const all = HERO.flatMap((l, i) => i ? l.p.slice(1) : l.p), curve = beziers(all).filter(([p, , , q]) => p[1] > 60 && p[1] < 125 && p[0] > q[0]);
+    const cut = x => { for (const [p, b, c, q] of curve) if (x <= p[0] && x >= q[0]) { let lo = 0, hi = 1, o; for (let i = 0; i < 24; i++) { const t = (lo + hi) / 2, v = 1 - t; o = [0, 1].map(k => v * v * v * p[k] + 3 * v * v * t * b[k] + 3 * v * t * t * c[k] + t * t * t * q[k]); if (o[0] > x) lo = t; else hi = t; } return [...o, 1]; } };
+    const A = cut(a), Z = cut(z), path = [...HERO[2].p, ...HERO[3].p.slice(1), ...HERO[4].p.slice(1)], end = path.findIndex(p => p[0] < 0), clear = p => Math.abs(p[0] - a) > 7 && Math.abs(p[0] - z) > 7;
+    const down = path.slice(0, end), rest = path.slice(end), last = HERO[2].p[0];
+    weave[w] = [HERO[0], HERO[1], { p: [last, ...down.slice(1).filter(p => p[0] > a && clear(p)), A] }, { over: 1, p: [A, ...down.filter(p => p[0] < a && p[0] > z && clear(p)), Z] }, { p: [Z, ...down.filter(p => p[0] < z && clear(p)), ...rest] }, ...HERO.slice(5)];
+  }
+  let word = 'products';
+
   /* ------------------------------------------------------------- Intro */
   const ready = () => { root.classList.remove('intro'); $('.hero')?.classList.add('is-in'); dispatchEvent(new Event('opened')); };
   if (root.classList.contains('intro')) {
@@ -205,7 +218,7 @@
       // dx: how far each of the three lines of type has drifted. Every point moves with the line of type it belongs to.
       const shape = dx => {
         const at = ([x, v, n]) => { const k = Math.min(1, Math.floor(n)); return [r.l + x * em + dx[k] + (dx[k + 1] - dx[k]) * (n - k), r.t + (v + 3.8) * em]; };
-        const legs = HERO.map(l => l.p.map(at)), loose = legs.at(-1), [px, py] = loose[HANG];
+        const legs = weave[word].map(l => l.p.map(at)), loose = legs.at(-1), [px, py] = loose[HANG];
         // Below the letters the thread hangs free: each point follows the swinging string and keeps its own little kink
         if (string.held < 1) for (let k = HANG + 1, long = loose.at(-1)[1] - py; k < loose.length; k++) {
           const [x, y] = loose[k], [cx, cy, nx, ny] = string.at((y - py) / long), kink = x - px, free = 1 - string.held;
@@ -378,6 +391,21 @@
   const swaps = $$('[data-swap]');
   // Draw the headline's thread again, from one leg onwards
   const redraw = first => { hero.shape(hero.dx).forEach((l, i) => { if (i < first) return; const r = runs[i]; r.e.setAttribute('d', M(l.p[0]) + l.c); r.len = r.e.getTotalLength(); r.e.style.strokeDasharray = `${r.len} ${r.len + 4}`; r.p = -1; }); paint(); };
+  // The headline's changing word: each one slides up and pushes the last one out, then waits
+  const turn = () => {
+    const box = $('.words'); if (!box) return; const all = [box.firstElementChild]; let i = 0, over = false, wait;
+    for (const w of box.dataset.words.split(' ')) { const e = document.createElement('span'); e.textContent = w; e.setAttribute('aria-hidden', 'true'); e.style.marginLeft = WORDS[w][0] + 'em'; box.append(e); all.push(e); }
+    box.closest('.line').addEventListener('pointerenter', () => { over = true; }); box.closest('.line').addEventListener('pointerleave', () => { over = false; }); // rest the pointer on it to hold a word
+    const next = () => {
+      wait = setTimeout(next, 2500); if (over || calm.matches || document.hidden || !hero || opening || scrollY > innerHeight * .55) return;
+      const was = all[i], now = all[i = (i + 1) % all.length], how = { duration: 720, easing: 'cubic-bezier(.8,0,.2,1)' };
+      now.style.opacity = 1; now.animate([{ transform: 'translateY(112%)' }, { transform: 'none' }], how);
+      was.animate([{ transform: 'none' }, { transform: 'translateY(-112%)' }], how).onfinish = () => { was.style.opacity = 0; }; // hidden by opacity, so a screen reader always gets the whole sentence
+      setTimeout(() => { word = i ? now.textContent : 'products'; if (hero) redraw(0); }, 360); // halfway, the thread moves to the new letter
+    };
+    const begin = () => { wait ??= setTimeout(next, 3600); }; if (root.matches('.intro')) addEventListener('opened', begin, { once: true }); else begin();
+    calm.addEventListener('change', () => { if (!calm.matches) return; all.forEach((e, k) => { e.getAnimations().forEach(a => a.cancel()); e.style.opacity = k ? 0 : 1; }); i = 0; word = 'products'; if (hero) redraw(0); });
+  };
   function follow() {
     const vh = innerHeight, vw = innerWidth;
     const shift = []; // read every position first, then move things, so the browser only lays the page out once
@@ -569,7 +597,7 @@
     start();
     if (root.matches('.intro')) addEventListener('opened', () => { opening = {}; wake(); }, { once: true });
     else if (scrollY > 40 || !home) { T = goal(); paint(); } else if (!calm.matches) opening = {};
-    follow();
+    follow(); turn();
     // Arriving partway down (from a link, or when the browser puts you back): the line is already there, it doesn't race to catch up
     let young = true, last = scrollY; setTimeout(() => { young = false; }, 900); for (const n of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(n, () => { young = false; }, { once: true, passive: true });
     addEventListener('scroll', () => { if (young && !slide && Math.abs(scrollY - last) > innerHeight * .4) { opening = null; T = goal(); paint(); follow(); } last = scrollY; }, { passive: true });

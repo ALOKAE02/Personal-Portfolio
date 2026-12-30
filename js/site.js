@@ -112,37 +112,44 @@
     return P.slice(1).map((q, i) => { const h = (t[i + 1] - t[i]) / 3, p = P[i], [x, y] = slopes; return [p, [p[0] + x[i] * h, p[1] + y[i] * h], [q[0] - x[i + 1] * h, q[1] - y[i + 1] * h], q]; });
   };
   /* ------------------------------------------------------------- Intro */
-  // "Alok Kumar" without lifting the pen, on a 1475 by 747 sheet with the letters in the middle: smooth inside a run, a pointed turn between runs.
-  const SIGNATURE = [
-    [0, 505, 70, 502, 165, 476, 265, 398, 365, 260, 459, 120], // up the A
-    [459, 120, 426, 290, 392, 440, 346, 522, 280, 548, 228, 514, 272, 450, 376, 410, 466, 386, 530, 318, 574, 236, 580, 206, 564, 214, 534, 290, 506, 380, 500, 446, 520, 470, 552, 450, 588, 404], // down, round for its crossbar, and the l
-    [588, 404, 560, 420, 550, 450, 568, 471, 596, 460, 612, 432, 606, 408, 594, 408, 602, 420, 630, 410, 676, 350, 722, 254, 734, 206, 718, 214, 692, 290, 668, 390, 648, 472], // o, and the k's looped stem
-    [648, 472, 664, 430, 694, 394, 724, 384, 736, 404, 714, 428, 664, 438], [664, 438, 692, 442, 714, 464, 746, 468, 798, 404, 868, 254, 924, 106], // its bowl, then its leg swinging up into the K
-    [924, 106, 864, 290, 794, 470, 722, 640], [722, 640, 802, 500, 902, 340, 1012, 200, 1090, 118], [1090, 118, 1002, 222, 902, 326, 824, 396], [824, 396, 854, 408, 878, 444, 904, 468, 930, 450, 954, 402], // K
-    [954, 402, 930, 440, 936, 470, 964, 456, 998, 402], [998, 402, 974, 440, 980, 470, 1006, 456, 1034, 404], // u
-    [1034, 404, 1010, 470], [1010, 470, 1036, 422, 1058, 402, 1062, 418, 1038, 470], [1038, 470, 1064, 422, 1086, 402, 1090, 418, 1074, 452, 1084, 470, 1116, 456, 1168, 408], // m
-    [1168, 408, 1136, 410, 1116, 446, 1128, 470, 1156, 452, 1182, 404], [1182, 404, 1162, 444, 1170, 470, 1198, 450, 1216, 408, 1226, 390, 1234, 402, 1254, 406, 1246, 436, 1250, 466, 1272, 471, 1324, 456, 1396, 437, 1475, 430] // a, r, and out to the right
-  ];
-  // The runs as one even, flowing line. Every join is eased by the same small amount, so points stay pointed but nothing snaps.
-  const ink = (runs, side) => {
-    const D = []; let last = [-side, 505], run = 0; const step = 2, put = q => { let l = Math.hypot(q[0] - last[0], q[1] - last[1]); while (run + l >= step) { const w = (step - run) / l; last = [last[0] + (q[0] - last[0]) * w, last[1] + (q[1] - last[1]) * w]; D.push(last); l -= step - run; run = 0; } run += l; last = q; };
-    runs.forEach(r => beziers(pairs(r)).forEach(([a, b, c, d]) => { for (let i = 0; i <= 40; i++) { const t = i / 40, v = 1 - t; put([0, 1].map(k => v * v * v * a[k] + 3 * v * v * t * b[k] + 3 * v * t * t * c[k] + t * t * t * d[k])); } })); put([1475 + side, 430 - side * .07]);
-    const soft = (L, w) => { const m = Math.ceil(w * 3), K = Array.from({ length: 2 * m + 1 }, (_, i) => Math.exp(-((i - m) ** 2) / (2 * w * w))), all = K.reduce((a, b) => a + b); return L.map((_, i) => K.reduce((t, k, j) => t + k * L[Math.max(0, Math.min(L.length - 1, i + j - m))], 0) / all); };
-    const X = soft(D.map(q => q[0]), 4), Y = soft(D.map(q => q[1]), 4), P = X.map((x, i) => [x, Y[i]]);
-    // a hand slows into a turn and speeds up along a long stroke
-    const bend = P.map((p, i) => { const a = P[Math.max(0, i - 4)], b = P[Math.min(P.length - 1, i + 4)], t = Math.atan2(p[1] - a[1], p[0] - a[0]) - Math.atan2(b[1] - p[1], b[0] - p[0]); return Math.abs(Math.atan2(Math.sin(t), Math.cos(t))); });
-    const wait = soft(bend.map(b => 1 + 1.5 * b), 14), time = [0], far = [0];
-    for (let i = 1; i < P.length; i++) { time.push(time[i - 1] + wait[i]); far.push(far[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); }
-    return { d: 'M' + P.map(p => p.map(f).join(' ')).join('L'), time: time.map(t => t / time.at(-1)), far: far.map(l => l / far.at(-1)) };
-  };
   const ready = () => { root.classList.remove('intro'); $('.hero')?.classList.add('is-in'); dispatchEvent(new Event('opened')); };
   if (root.classList.contains('intro')) {
-    const sheet = $('#signature'), scale = Math.min(sheet.clientWidth / 1475, sheet.clientHeight / 747) || 1, wait = 300, ms = 3000;
-    const { d, time, far } = ink(SIGNATURE, Math.max(0, (sheet.clientWidth / scale - 1475) / 2) + 4), e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); // the line always reaches both edges
-    e.setAttribute('d', d); e.style.strokeWidth = Math.max(1.5, Math.min(2.2, 1.3 + scale)) / scale; sheet.append(e);
-    const len = e.getTotalLength() + 1, n = 150, frames = []; e.style.strokeDasharray = len;
-    for (let i = 0, k = 0; i <= n; i++) { const t = i / n, q = t + Math.sin(2 * Math.PI * t) * -.09; while (k < time.length - 1 && time[k] < q) k++; frames.push({ strokeDashoffset: len * (1 - (i === n ? 1 : i ? far[k] : 0)), visibility: 'visible' }); } // a gentle start and finish
-    e.animate(frames, { duration: ms, delay: wait, fill: 'both' }).onfinish = () => setTimeout(() => { root.classList.add('lifting'); ready(); setTimeout(() => root.classList.remove('lifting'), 800); }, 700); // hold, then the sheet lifts away
+    // The opening: a circle grows in the middle, it holds an "A", the rest of "Alok Kumar." is decrypted out of spinning symbols, then the circle shrinks into the dot where the thread begins.
+    const disc = $('.intro-disc'), name = $('.intro-name'), keys = $$('i', name), span = (t, a, b) => clamp((t - a) / (b - a));
+    const glide = p => p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2, land = p => 1 - (1 - p) ** 4;
+    const play = () => {
+      let D, em, one, all, small, W, H;
+      // one slot for each letter: when it locks (the A is there from the start), and the symbols it spins through. Thin letters get thin symbols, so nothing overlaps.
+      const locks = [0, 2150, 2330, 2270, 2500, 2440, 2660, 2600, 2830, 3000], pen = document.createElement('canvas').getContext('2d'); pen.font = '760 100px Archivo';
+      const slots = keys.map((e, i) => { const own = e.textContent, b = document.createElement('b'); e.append(b); return { e, b, i, lock: locks[i], set: [...('lr.'.includes(own) ? '!/1:|;' : '#7%X0&K/')] }; });
+      const measure = () => { // sizes with nothing moved yet
+        W = innerWidth; H = innerHeight; D = Math.min(500, W * .8, H * .72); disc.style.width = disc.style.height = D + 'px'; disc.style.margin = `${-D / 2}px 0 0 ${-D / 2}px`;
+        name.style.transform = 'none'; name.style.fontSize = '100px'; const z = disc.style.transform; disc.style.transform = 'none';
+        const o = name.getBoundingClientRect().left, R = slots.map(s => s.e.getBoundingClientRect()), big = D * .31 / R[0].width; // the A starts large, and the name is only ever scaled down from there
+        slots.forEach((s, i) => { s.fit = s.set.map(c => Math.min(1, (R[i].width + 1) / pen.measureText(c).width)); s.edge = (R[i].right - o) * big; });
+        disc.style.transform = z; name.style.fontSize = 100 * big + 'px'; em = 100 * big; one = slots[0].edge; all = slots.at(-1).edge; small = D * .77 / all;
+      };
+      measure();
+      let t = 0, last, rate = 1, shown = false; const hurry = () => { rate = 3.5; }, acts = ['pointerdown', 'keydown', 'wheel', 'touchmove']; acts.forEach(n => addEventListener(n, hurry, { passive: true })); // any click, key or scroll speeds it up
+      const frame = now => {
+        t += Math.min(now - (last ?? now), 40) * rate; last = now; if (innerWidth !== W || innerHeight !== H) measure();
+        const grow = land(span(t, 150, 1050)), inn = land(span(t, 500, 1200)), q = glide(span(t, 1620, 2420)), out = span(t, 3900, 4950), go = glide(out);
+        const right = one + (all - one) * q, size = small ** q;
+        for (const { e, b, i, lock, set, fit, edge } of slots) {
+          const open = edge <= right + .02 * em, n = (Math.floor(t / 50) + i * 3) % set.length, p = land(span(t, lock, lock + 420)), v = c => Math.round(c + (5 - c) * p); // a letter shows once there is room for it
+          e.style.opacity = +open; b.style.opacity = +(t < lock); if (t < lock) { b.textContent = set[n]; b.style.transform = `translateX(-50%) scaleX(${fit[n]})`; }
+          e.style.color = t < lock ? 'transparent' : `rgb(${v(255)} ${v(250)} ${v(240)})`; e.style.textShadow = t < lock || p === 1 ? 'none' : `0 0 .3em rgb(255 250 240/${(.8 * (1 - p)).toFixed(2)})`; // it locks with a white flash
+        }
+        name.style.transform = `scale(${size}) translate(${-right / 2}px,${-.491 * em + (1 - inn) * .12 * em}px)`; name.style.opacity = inn * (1 - span(out, .08, .42));
+        let x = 0, y = 0, r = grow;
+        if (out) { const b = $('.thread > .dot')?.getBoundingClientRect(), px = b ? b.width : 10; if (b) { x = (b.left + b.width / 2 - W / 2) * go; y = (b.top + b.height / 2 - H / 2) * go; } r = 1 + (px / D - 1) * glide(span(out, 0, .94)); }
+        disc.style.transform = `translate(${x}px,${y}px) scale(${r})`;
+        if (!shown && out > .9) { shown = true; $('.intro-cover').style.background = 'none'; $('.hero')?.classList.add('is-in'); } // the headline starts as the circle touches down; any earlier and its blur slows the flight
+        if (out < 1) requestAnimationFrame(frame); else { acts.forEach(n => removeEventListener(n, hurry)); ready(); }
+      };
+      requestAnimationFrame(frame);
+    };
+    Promise.race([document.fonts.load('760 100px Archivo', 'AK'), new Promise(r => setTimeout(r, 1500))]).then(play, play);
   } else ready();
 
   /* -------------------------------------------------------- The thread's curves */

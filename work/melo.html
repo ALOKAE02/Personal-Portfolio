@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melo by Alok</title>
+  <meta name="description" content="Melo is a music chatbot that looks songs up before it answers, with two backups behind it.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../js/site.js" defer blocking="render" onerror="document.documentElement.removeAttribute('class')"></script>
+</head>
+<body class="study">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__home" href="../index.html#top" aria-label="Alok, home">A</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../index.html#capabilities">Capabilities</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="s-hero dark" id="top">
+    <p class="kicker">04 / Music assistant</p>
+    <h1 class="rise">Melo</h1>
+    <div class="s-hero__lead"><p>A music assistant that looks songs up before it answers.</p><p class="kicker">Project study</p></div>
+    <figure class="s-map">
+      <svg class="wide" viewBox="0 0 1160 390" aria-hidden="true"><path class="" d="M186 195.0C260 195.0 240 75 320 75H840C920 75 900 195.0 974 195.0"/><path style="fill:var(--bg)"  d="M470 45h220v60h-220z"/><text x="580" y="80">n8n looks it up</text><text class="sub" x="420" y="63">Plan A</text><path class="hot dash" d="M186 195.0C260 195.0 240 195 320 195H840C920 195 900 195.0 974 195.0"/><path style="fill:var(--bg)" class=hot d="M470 165h220v60h-220z"/><text x="580" y="200">Claude answers</text><text class="sub" x="420" y="183">Plan B</text><path class="hot dash" d="M186 195.0C260 195.0 240 315 320 315H840C920 315 900 195.0 974 195.0"/><path style="fill:var(--bg)" class=hot d="M470 285h220v60h-220z"/><text x="580" y="320">Built-in reply</text><text class="sub" x="420" y="303">Plan C</text><circle cx="100" cy="195.0" r="86" style="fill:var(--bg)"/><text x="100" y="200.0">Question</text><circle cx="1060" cy="195.0" r="86" style="fill:var(--bg)"/><text x="1060" y="200.0">Answer</text></svg>
+      <svg class="tall" viewBox="0 0 340 336" aria-hidden="true"><path class="" d="M170 92C170 120 52 108 52 140V204C52 236 170 224 170 248"/><text class="sub" x="78" y="132" style="font-size:10px">Plan A</text><path style="fill:var(--bg)"  d="M0 146h104v54h-104z"/><text x="52" y="177" style="font-size:9.6px;letter-spacing:0">n8n looks it up</text><path class="hot dash" d="M170 92C170 120 170 108 170 140V204C170 236 170 224 170 248"/><text class="sub" x="196" y="132" style="font-size:10px">Plan B</text><path style="fill:var(--bg)" class=hot d="M118 146h104v54h-104z"/><text x="170" y="177" style="font-size:9.6px;letter-spacing:0">Claude answers</text><path class="hot dash" d="M170 92C170 120 288 108 288 140V204C288 236 170 224 170 248"/><text class="sub" x="314" y="132" style="font-size:10px">Plan C</text><path style="fill:var(--bg)" class=hot d="M236 146h104v54h-104z"/><text x="288" y="177" style="font-size:9.6px;letter-spacing:0">Built-in reply</text><circle cx="170" cy="48" r="45" style="fill:var(--bg)"/><text x="170" y="52" style="font-size:11px;letter-spacing:0">Question</text><circle cx="170" cy="290" r="45" style="fill:var(--bg)"/><text x="170" y="294" style="font-size:11px;letter-spacing:0">Answer</text></svg>
+      <p class="sr-only">Question, then plan A: n8n looks it up. Plan B: Claude answers. Plan C: Built-in reply. All end at: Answer.</p>
+      <figcaption>The path in orange takes over when plan A fails.</figcaption>
+    </figure>
+    <dl class="s-facts">
+      <div><dt>Role</dt><dd>Solo: the player, the assistant and the n8n workflow.</dd></div>
+      <div><dt>Built with</dt><dd>n8n, Claude, Postgres, React and TypeScript.</dd></div>
+      <div><dt>See it</dt><dd><a href="https://github.com/ALOKAE02/Spotify_Clone-Rag-Chatbot">Code on GitHub</a></dd></div>
+    </dl>
+    <nav class="s-nav" aria-label="In this study">
+      <span>In this study</span>
+      <ul role="list"><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#approach">Approach</a></li><li><a href="#flow">Flow</a></li><li><a href="#plan-b">Plan B</a></li><li><a href="#outcome">Outcome</a></li></ul>
+    </nav>
+  </section>
+
+  <section class="light" id="overview">
+    <p class="kicker">01 / Overview</p>
+    <div class="s-two"><h2 class="rise">Ask it for a rainy day song.</h2><div><p class="copy">I built a Spotify-style web player to learn with, under its own name and logo. Melo is the chat window in the corner.</p><p class="copy">It knows the app, and it can search a large song database by mood, tempo, year or genre.</p></div></div>
+  </section>
+
+  <section class="dark" id="problem">
+    <p class="kicker">02 / The problem</p>
+    <h2 class="huge rise">Ask a chatbot for songs and it can make some up.</h2>
+    <p class="copy">The title sounds right and so does the artist, but the song doesn't exist. For a music assistant that's the one mistake it can't make.</p>
+  </section>
+
+  <section class="light" id="approach">
+    <p class="kicker">03 / Approach</p>
+    <div class="s-two"><h2 class="rise">Search first, then talk.</h2><p class="copy">An n8n agent has two places to look. Its instructions say to use them before answering.</p></div>
+    <dl class="s-notes">
+      <div><dt><span class="num" aria-hidden="true">01</span>A database for songs</dt><dd>Moods become filters: energy, tempo, popularity. The agent writes one SELECT, takes 10 rows at most, and its login can only read.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">02</span>A file for the app</dt><dd>How to sign up, what works and what's on the home page all sit in a knowledge file it can search.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">03</span>Only what it found</dt><dd>Melo may only recommend songs from its results. If nothing comes back it loosens one condition and tries once more.</dd></div>
+    </dl>
+  </section>
+
+  <section class="dark" id="flow">
+    <p class="kicker">04 / How it runs</p>
+    <div class="s-two"><h2 class="rise">What happens to a question.</h2><p class="copy">The browser never talks to n8n directly. A small server passes the message along and keeps the keys out of the page.</p></div>
+    <ol class="s-flow" role="list">
+      <li><span class="num" aria-hidden="true">01</span>Ask</li>
+      <li><span class="num" aria-hidden="true">02</span>Forward</li>
+      <li><span class="num" aria-hidden="true">03</span>Search</li>
+      <li><span class="num" aria-hidden="true">04</span>Write</li>
+      <li><span class="num" aria-hidden="true">05</span>Say who answered</li>
+    </ol>
+  </section>
+
+  <section class="light" id="plan-b">
+    <p class="kicker">05 / Plan B</p>
+    <h2 class="huge rise">Two backups, and it tells you which.</h2>
+    <p class="copy">If n8n doesn't answer, Claude does. If Claude can't either, Melo falls back to replies built into the app. The line under the chat box says which one you got.</p>
+  </section>
+
+  <section class="dark" id="outcome">
+    <p class="kicker">06 / Outcome</p>
+    <div class="s-two"><h2 class="rise">It runs on my machine for now.</h2><p class="copy">There's no public demo yet. The setup guide in the repo walks through the n8n side step by step.</p></div>
+    <dl class="s-nums">
+      <div><dt>Songs, roughly</dt><dd>400k</dd><dd>In the database Melo searches.</dd></div>
+      <div><dt>Artists</dt><dd>71k</dd><dd>With their genres and popularity.</dd></div>
+      <div><dt>Ways to answer</dt><dd>3</dd><dd>n8n, Claude, then built-in replies.</dd></div>
+    </dl>
+  </section>
+
+  <section class="light">
+    <p class="kicker">Next project</p>
+    <a class="next" href="soultied.html"><strong>Soultied</strong><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <p class="s-end"><a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a><a href="../index.html#contact">Write to me</a></p>
+  </section>
+</main>
+</body>
+</html>

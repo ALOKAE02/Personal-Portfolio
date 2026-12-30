@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swarm AI by Alok</title>
+  <meta name="description" content="Swarm AI sends a swarm of AI users to attack a website and report its bugs. Built by three people for a hackathon.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../js/site.js" defer blocking="render" onerror="document.documentElement.removeAttribute('class')"></script>
+</head>
+<body class="study">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__home" href="../index.html#top" aria-label="Alok, home">A</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../index.html#capabilities">Capabilities</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="s-hero dark" id="top">
+    <p class="kicker">02 / Agent testing</p>
+    <h1 class="rise">Swarm AI</h1>
+    <div class="s-hero__lead"><p>AI users that attack your website and bring back the bugs.</p><p class="kicker">Project study</p></div>
+    <figure class="s-map">
+      <svg class="wide" viewBox="0 0 1160 270" aria-hidden="true"><path class="" d="M186 135.0C260 135.0 240 75 320 75H840C920 75 900 135.0 974 135.0"/><path style="fill:var(--bg)"  d="M470 45h220v60h-220z"/><text x="580" y="80">Nemotron plans</text><text class="sub" x="420" y="63">Plan A</text><path class="hot dash" d="M186 135.0C260 135.0 240 195 320 195H840C920 195 900 135.0 974 135.0"/><path style="fill:var(--bg)" class=hot d="M470 165h220v60h-220z"/><text x="580" y="200">Rules plan</text><text class="sub" x="420" y="183">Plan B</text><circle cx="100" cy="135.0" r="86" style="fill:var(--bg)"/><text x="100" y="140.0">Page</text><circle cx="1060" cy="135.0" r="86" style="fill:var(--bg)"/><text x="1060" y="140.0">Next move</text></svg>
+      <svg class="tall" viewBox="0 0 340 336" aria-hidden="true"><path class="" d="M170 92C170 120 81.5 108 81.5 140V204C81.5 236 170 224 170 248"/><text class="sub" x="107.5" y="132" style="font-size:10px">Plan A</text><path style="fill:var(--bg)"  d="M0 146h163v54h-163z"/><text x="81.5" y="177" style="font-size:12.5px;letter-spacing:0">Nemotron plans</text><path class="hot dash" d="M170 92C170 120 258.5 108 258.5 140V204C258.5 236 170 224 170 248"/><text class="sub" x="284.5" y="132" style="font-size:10px">Plan B</text><path style="fill:var(--bg)" class=hot d="M177 146h163v54h-163z"/><text x="258.5" y="177" style="font-size:12.5px;letter-spacing:0">Rules plan</text><circle cx="170" cy="48" r="45" style="fill:var(--bg)"/><text x="170" y="52" style="font-size:11px;letter-spacing:0">Page</text><circle cx="170" cy="290" r="45" style="fill:var(--bg)"/><text x="170" y="294" style="font-size:11px;letter-spacing:0">Next move</text></svg>
+      <p class="sr-only">Page, then plan A: Nemotron plans. Plan B: Rules plan. Both end at: Next move.</p>
+      <figcaption>The path in orange takes over when plan A fails.</figcaption>
+    </figure>
+    <dl class="s-facts">
+      <div><dt>Role</dt><dd>Dashboard, demo video and submission.</dd></div>
+      <div><dt>Team</dt><dd>Kabir Anand built the swarm engine and web app. Gagana built the fix step and demo shop.</dd></div>
+      <div><dt>See it</dt><dd><a href="https://github.com/ALOKAE02/Swarm-AI">Code on GitHub</a></dd></div>
+    </dl>
+    <nav class="s-nav" aria-label="In this study">
+      <span>In this study</span>
+      <ul role="list"><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#approach">Approach</a></li><li><a href="#flow">Flow</a></li><li><a href="#plan-b">Plan B</a></li><li><a href="#outcome">Outcome</a></li></ul>
+    </nav>
+  </section>
+
+  <section class="light" id="overview">
+    <p class="kicker">01 / Overview</p>
+    <div class="s-two"><h2 class="rise">Something should break it first.</h2><div><p class="copy">Paste a URL and choose 4, 6 or 8 agents. Each one has a personality and its own browser, and you watch them work live.</p><p class="copy">Three of us built it for the Nebius × NVIDIA Global AI Hackathon.</p></div></div>
+  </section>
+
+  <section class="dark" id="problem">
+    <p class="kicker">02 / The problem</p>
+    <h2 class="huge rise">Real people don't follow the test plan.</h2>
+    <p class="copy">They click a button four times. They lose signal in the middle of an order. They hit Back at the worst moment. A tidy test script never does any of that.</p>
+  </section>
+
+  <section class="light" id="approach">
+    <p class="kicker">03 / Approach</p>
+    <div class="s-two"><h2 class="rise">Six ways to misbehave.</h2><p class="copy">Every agent has its own bad habits, and everything it finds has to come with proof.</p></div>
+    <dl class="s-notes">
+      <div><dt><span class="num" aria-hidden="true">01</span>The cast</dt><dd>A rage-clicker, a phone user, a form-filler, a commuter on a dead connection, a keyboard-only user and a window-resizer.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">02</span>Proof for each bug</dt><dd>You get a screenshot, the raw error and steps you can replay. There's a button that shortens the steps.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">03</span>Fixes are suggestions</dt><dd>Tavily finds the docs for the error. Nemotron 3 Ultra reads them with the evidence and writes a patch, and a person reviews it.</dd></div>
+    </dl>
+  </section>
+
+  <section class="dark" id="flow">
+    <p class="kicker">04 / How it runs</p>
+    <div class="s-two"><h2 class="rise">One agent, one move at a time.</h2><p class="copy">Nemotron Nano gets a short summary of the page and plans the agent's next one to four moves.</p></div>
+    <ol class="s-flow" role="list">
+      <li><span class="num" aria-hidden="true">01</span>Read the page</li>
+      <li><span class="num" aria-hidden="true">02</span>Plan</li>
+      <li><span class="num" aria-hidden="true">03</span>Act</li>
+      <li><span class="num" aria-hidden="true">04</span>Catch the bug</li>
+      <li><span class="num" aria-hidden="true">05</span>Suggest a fix</li>
+    </ol>
+  </section>
+
+  <section class="light" id="plan-b">
+    <p class="kicker">05 / Plan B</p>
+    <h2 class="huge rise">No model? The rules keep going.</h2>
+    <p class="copy">If Nemotron is slow or returns junk, a rule-based planner picks the next moves straight away. It needs no model at all, and every score below comes from the rules alone.</p>
+  </section>
+
+  <section class="dark" id="outcome">
+    <p class="kicker">06 / Outcome</p>
+    <div class="s-two"><h2 class="rise">From 2 bugs to 9.4.</h2><p class="copy">Average per run on a benchmark site with 12 planted bugs: four agents, 25 moves each, no model.</p></div>
+    <dl class="s-nums">
+      <div><dt>Bugs found of 12</dt><dd>9.4</dd><dd>On average, per run.</dd></div>
+      <div><dt>Bugs found before</dt><dd>2.0</dd><dd>The first version, on the same test.</dd></div>
+      <div><dt>False alarms</dt><dd>0</dd><dd>Down from about 6 a run.</dd></div>
+    </dl>
+  </section>
+
+  <section class="light">
+    <p class="kicker">Next project</p>
+    <a class="next" href="life-inbox.html"><strong>Life Inbox</strong><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <p class="s-end"><a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a><a href="../index.html#contact">Write to me</a></p>
+  </section>
+</main>
+</body>
+</html>

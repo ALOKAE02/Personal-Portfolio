@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soultied by Alok</title>
+  <meta name="description" content="How Alok rebuilt Soultied&#x27;s pixel room and wired it to 18 n8n workflows.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../js/site.js" defer blocking="render" onerror="document.documentElement.removeAttribute('class')"></script>
+</head>
+<body class="study">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__home" href="../index.html#top" aria-label="Alok, home">A</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../index.html#capabilities">Capabilities</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="s-hero dark" id="top">
+    <p class="kicker">01 / Long-distance couples</p>
+    <h1 class="rise">Soultied</h1>
+    <div class="s-hero__lead"><p>A pixel living room for two, and the n8n workflows that bring the second person in.</p><p class="kicker">Project study</p></div>
+    <figure class="s-map">
+      <svg class="wide" viewBox="0 0 1160 270" aria-hidden="true"><path class="" d="M186 135.0C260 135.0 240 75 320 75H840C920 75 900 135.0 974 135.0"/><path style="fill:var(--bg)"  d="M370 45h200v60h-200z"/><text x="470" y="80">Gemini drafts</text><path style="fill:var(--bg)"  d="M590 45h200v60h-200z"/><text x="690" y="80">Checks pass</text><text class="sub" x="340" y="63">Plan A</text><path class="hot dash" d="M186 135.0C260 135.0 240 195 320 195H840C920 195 900 135.0 974 135.0"/><path style="fill:var(--bg)" class=hot d="M370 165h200v60h-200z"/><text x="470" y="200">My draft</text><path style="fill:var(--bg)" class=hot d="M590 165h200v60h-200z"/><text x="690" y="200">Person approves</text><text class="sub" x="340" y="183">Plan B</text><circle cx="100" cy="135.0" r="86" style="fill:var(--bg)"/><text x="100" y="140.0">Event</text><circle cx="1060" cy="135.0" r="86" style="fill:var(--bg)"/><text x="1060" y="140.0">Message sent</text></svg>
+      <svg class="tall" viewBox="0 0 340 432" aria-hidden="true"><path class="" d="M170 92C170 120 81.5 108 81.5 140V300C81.5 332 170 320 170 344"/><text class="sub" x="107.5" y="132" style="font-size:10px">Plan A</text><path style="fill:var(--bg)"  d="M0 146h163v54h-163z"/><text x="81.5" y="177" style="font-size:12.5px;letter-spacing:0">Gemini drafts</text><path style="fill:var(--bg)"  d="M0 238h163v54h-163z"/><text x="81.5" y="269" style="font-size:12.5px;letter-spacing:0">Checks pass</text><path class="hot dash" d="M170 92C170 120 258.5 108 258.5 140V300C258.5 332 170 320 170 344"/><text class="sub" x="284.5" y="132" style="font-size:10px">Plan B</text><path style="fill:var(--bg)" class=hot d="M177 146h163v54h-163z"/><text x="258.5" y="177" style="font-size:12.5px;letter-spacing:0">My draft</text><path style="fill:var(--bg)" class=hot d="M177 238h163v54h-163z"/><text x="258.5" y="269" style="font-size:12.5px;letter-spacing:0">Person approves</text><circle cx="170" cy="48" r="45" style="fill:var(--bg)"/><text x="170" y="52" style="font-size:11px;letter-spacing:0">Event</text><circle cx="170" cy="386" r="45" style="fill:var(--bg)"/><text x="170" y="390" style="font-size:11px;letter-spacing:0">Message sent</text></svg>
+      <p class="sr-only">Event, then plan A: Gemini drafts and Checks pass. Plan B: My draft and Person approves. Both end at: Message sent.</p>
+      <figcaption>The path in orange takes over when plan A fails.</figcaption>
+    </figure>
+    <dl class="s-facts">
+      <div><dt>Role</dt><dd>Solo: the room, the workflows and the tests.</dd></div>
+      <div><dt>Built with</dt><dd>n8n, Gemini, Telegram, Google Sheets and plain JavaScript.</dd></div>
+      <div><dt>See it</dt><dd><a href="https://alokae02.github.io/soultied/">Open the room</a><br><a href="https://github.com/ALOKAE02/soultied">Code on GitHub</a></dd></div>
+    </dl>
+    <nav class="s-nav" aria-label="In this study">
+      <span>In this study</span>
+      <ul role="list"><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#approach">Approach</a></li><li><a href="#flow">Flow</a></li><li><a href="#plan-b">Plan B</a></li><li><a href="#outcome">Outcome</a></li></ul>
+    </nav>
+  </section>
+
+  <section class="light" id="overview">
+    <p class="kicker">01 / Overview</p>
+    <div class="s-two"><h2 class="rise">A room that waits for two.</h2><div><p class="copy">Soultied is a shared pixel room for couples who live apart, and this is my case build of it. I redrew the room on a canvas, with snow in the window, a fire and a cat called Biscuit.</p><p class="copy">Then I wired it up. Signing up, taking the empty seat and answering the day's letter each send an event to n8n, and a workflow decides what happens next.</p></div></div>
+  </section>
+
+  <section class="dark" id="problem">
+    <p class="kicker">02 / The problem</p>
+    <h2 class="huge rise">An empty seat is easy to ignore.</h2>
+    <p class="copy">The room is no good with one person in it, so the app has to bring the partner in. Push too hard and it turns into spam. Each message needs consent, a decent hour and words that sound like the product.</p>
+  </section>
+
+  <section class="light" id="approach">
+    <p class="kicker">03 / Approach</p>
+    <div class="s-two"><h2 class="rise">Nothing goes out unchecked.</h2><p class="copy">Gemini is good at warm, short invites. It also has bad days, so the workflows treat its draft as a suggestion.</p></div>
+    <dl class="s-notes">
+      <div><dt><span class="num" aria-hidden="true">01</span>One way in</dt><dd>Every event lands in one intake workflow. It checks the secret, answers bad data with a 400 and ignores repeats.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">02</span>Brand, then consent</dt><dd>The draft has to clear a list of banned phrases and length limits. After that comes the person's consent, and quiet hours in their time zone.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">03</span>A person at the end</dt><dd>Fail once and the message gets one rewrite. Fail twice and it lands in Telegram with Approve, Edit and Reject buttons.</dd></div>
+    </dl>
+  </section>
+
+  <section class="dark" id="flow">
+    <p class="kicker">04 / How it runs</p>
+    <div class="s-two"><h2 class="rise">From sign-up to a full couch.</h2><p class="copy">An unanswered invite gets a follow-up at 6, 24, 48 and 72 hours. It stops when the partner sits down.</p></div>
+    <ol class="s-flow" role="list">
+      <li><span class="num" aria-hidden="true">01</span>Event</li>
+      <li><span class="num" aria-hidden="true">02</span>Draft</li>
+      <li><span class="num" aria-hidden="true">03</span>Check</li>
+      <li><span class="num" aria-hidden="true">04</span>Consent</li>
+      <li><span class="num" aria-hidden="true">05</span>Send</li>
+    </ol>
+  </section>
+
+  <section class="light" id="plan-b">
+    <p class="kicker">05 / Plan B</p>
+    <h2 class="huge rise">When Gemini is down, my own words go out.</h2>
+    <p class="copy">I wrote a backup invite by hand. If Gemini fails, that one takes its place, and a person approves it before it leaves. If the checker itself can't run, the message counts as failed.</p>
+  </section>
+
+  <section class="dark" id="outcome">
+    <p class="kicker">06 / Outcome</p>
+    <div class="s-two"><h2 class="rise">It's live, and it tests itself.</h2><p class="copy">It came 3rd in Case Union, a national case competition. The room is on GitHub Pages, and the test script plays a couple's whole life through the workflow code.</p></div>
+    <dl class="s-nums">
+      <div><dt>Workflows</dt><dd>18</dd><dd>All exported to the repo.</dd></div>
+      <div><dt>Checks passed</dt><dd>46</dd><dd>In the version that's on GitHub.</dd></div>
+      <div><dt>Failed checks</dt><dd>2</dd><dd>Then a person decides.</dd></div>
+    </dl>
+  </section>
+
+  <section class="light">
+    <p class="kicker">Next project</p>
+    <a class="next" href="swarm-ai.html"><strong>Swarm AI</strong><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <p class="s-end"><a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a><a href="../index.html#contact">Write to me</a></p>
+  </section>
+</main>
+</body>
+</html>

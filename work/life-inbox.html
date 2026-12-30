@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Inbox by Alok</title>
+  <meta name="description" content="Life Inbox sorts notes, links, PDFs, photos and voice memos into a to-do list. Alok&#x27;s part in a five-person repo.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../js/site.js" defer blocking="render" onerror="document.documentElement.removeAttribute('class')"></script>
+</head>
+<body class="study">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__home" href="../index.html#top" aria-label="Alok, home">A</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../index.html#capabilities">Capabilities</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="s-hero dark" id="top">
+    <p class="kicker">03 / Personal organiser</p>
+    <h1 class="rise">Life Inbox</h1>
+    <div class="s-hero__lead"><p>One place for everything you meant to deal with later.</p><p class="kicker">Project study</p></div>
+    <figure class="s-map">
+      <svg class="wide" viewBox="0 0 1160 270" aria-hidden="true"><path class="" d="M186 135.0C260 135.0 240 75 320 75H840C920 75 900 135.0 974 135.0"/><path style="fill:var(--bg)"  d="M470 45h220v60h-220z"/><text x="580" y="80">OpenAI sorts it</text><text class="sub" x="420" y="63">Plan A</text><path class="hot dash" d="M186 135.0C260 135.0 240 195 320 195H840C920 195 900 135.0 974 135.0"/><path style="fill:var(--bg)" class=hot d="M470 165h220v60h-220z"/><text x="580" y="200">Keywords sort it</text><text class="sub" x="420" y="183">Plan B</text><circle cx="100" cy="135.0" r="86" style="fill:var(--bg)"/><text x="100" y="140.0">New note</text><circle cx="1060" cy="135.0" r="86" style="fill:var(--bg)"/><text x="1060" y="140.0">Dated task</text></svg>
+      <svg class="tall" viewBox="0 0 340 336" aria-hidden="true"><path class="" d="M170 92C170 120 81.5 108 81.5 140V204C81.5 236 170 224 170 248"/><text class="sub" x="107.5" y="132" style="font-size:10px">Plan A</text><path style="fill:var(--bg)"  d="M0 146h163v54h-163z"/><text x="81.5" y="177" style="font-size:12.5px;letter-spacing:0">OpenAI sorts it</text><path class="hot dash" d="M170 92C170 120 258.5 108 258.5 140V204C258.5 236 170 224 170 248"/><text class="sub" x="284.5" y="132" style="font-size:10px">Plan B</text><path style="fill:var(--bg)" class=hot d="M177 146h163v54h-163z"/><text x="258.5" y="177" style="font-size:12.5px;letter-spacing:0">Keywords sort it</text><circle cx="170" cy="48" r="45" style="fill:var(--bg)"/><text x="170" y="52" style="font-size:11px;letter-spacing:0">New note</text><circle cx="170" cy="290" r="45" style="fill:var(--bg)"/><text x="170" y="294" style="font-size:11px;letter-spacing:0">Dated task</text></svg>
+      <p class="sr-only">New note, then plan A: OpenAI sorts it. Plan B: Keywords sort it. Both end at: Dated task.</p>
+      <figcaption>The path in orange takes over when plan A fails.</figcaption>
+    </figure>
+    <dl class="s-facts">
+      <div><dt>Role</dt><dd>Dashboard, notes and ask screens, background sorting and password sign-in.</dd></div>
+      <div><dt>Team</dt><dd>A shared repo with five contributors.</dd></div>
+      <div><dt>See it</dt><dd><a href="https://github.com/missmartin99/Life-Inbox">Code on GitHub</a></dd></div>
+    </dl>
+    <nav class="s-nav" aria-label="In this study">
+      <span>In this study</span>
+      <ul role="list"><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#approach">Approach</a></li><li><a href="#flow">Flow</a></li><li><a href="#plan-b">Plan B</a></li><li><a href="#outcome">Outcome</a></li></ul>
+    </nav>
+  </section>
+
+  <section class="light" id="overview">
+    <p class="kicker">01 / Overview</p>
+    <div class="s-two"><h2 class="rise">Drop it in. Forget about it.</h2><div><p class="copy">Life Inbox takes notes, links, PDFs, photos and voice memos. It gives each one a topic and a priority, then pulls out what you need to do.</p><p class="copy">It's a team repo. My part was the screens you use every day and the sorting that runs behind them.</p></div></div>
+  </section>
+
+  <section class="dark" id="problem">
+    <p class="kicker">02 / The problem</p>
+    <h2 class="huge rise">One new note meant reading all of them again.</h2>
+    <p class="copy">Each time you saved something, the whole inbox went back to the model. That's slow, it costs more with every note, and nothing about the old notes had changed.</p>
+  </section>
+
+  <section class="light" id="approach">
+    <p class="kicker">03 / Approach</p>
+    <div class="s-two"><h2 class="rise">Read it once.</h2><p class="copy">The fix was to remember what had already been read, and to let plain code do the parts that never needed a model.</p></div>
+    <dl class="s-notes">
+      <div><dt><span class="num" aria-hidden="true">01</span>Only what's new</dt><dd>New and edited notes get analysed. Everything else keeps the answer it already has.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">02</span>In the background</dt><dd>Sorting runs one job at a time while you carry on typing.</dd></div>
+      <div><dt><span class="num" aria-hidden="true">03</span>Code does the dates</dt><dd>Plain code turns "tomorrow" into a real day, so deadlines hold up without AI.</dd></div>
+    </dl>
+  </section>
+
+  <section class="dark" id="flow">
+    <p class="kicker">04 / How it runs</p>
+    <div class="s-two"><h2 class="rise">From a scribble to a deadline.</h2><p class="copy">"Call CA tomorrow about the advance tax calculation" goes in. A high priority task under Money &amp; Admin comes out.</p></div>
+    <ol class="s-flow" role="list">
+      <li><span class="num" aria-hidden="true">01</span>Save</li>
+      <li><span class="num" aria-hidden="true">02</span>Queue</li>
+      <li><span class="num" aria-hidden="true">03</span>Sort</li>
+      <li><span class="num" aria-hidden="true">04</span>Date</li>
+      <li><span class="num" aria-hidden="true">05</span>Show</li>
+    </ol>
+  </section>
+
+  <section class="light" id="plan-b">
+    <p class="kicker">05 / Plan B</p>
+    <h2 class="huge rise">No API key? It still sorts.</h2>
+    <p class="copy">Without OpenAI, keyword rules pick the topic. Each result says which words it matched, so you can see why a note landed where it did.</p>
+  </section>
+
+  <section class="dark" id="outcome">
+    <p class="kicker">06 / Outcome</p>
+    <div class="s-two"><h2 class="rise">In the team's main branch.</h2><p class="copy">I merged the profile and calendar work with everyone else's changes and fixed the conflicts between the two.</p></div>
+    <dl class="s-nums">
+      <div><dt>Tests passed</dt><dd>468</dd><dd>On that merge, with 7 skipped.</dd></div>
+      <div><dt>Contributors</dt><dd>5</dd><dd>In one shared repo.</dd></div>
+      <div><dt>Job at a time</dt><dd>1</dd><dd>New and edited notes only.</dd></div>
+    </dl>
+  </section>
+
+  <section class="light">
+    <p class="kicker">Next project</p>
+    <a class="next" href="melo.html"><strong>Melo</strong><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <p class="s-end"><a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a><a href="../index.html#contact">Write to me</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Alok</title>
+  <meta name="description" content="Alok is an AI engineer working across chatbots, AI agents and automated workflows.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alok, AI engineer">
+  <meta property="og:description" content="I build products that think. Four projects across chatbots, AI agents and automated workflows.">
+  <!-- SET UP: once the site has an address, put it in front of img/og.png (link previews need the full URL). -->
+  <meta property="og:image" content="img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // Before the first paint: turn the motion on, and play the intro once per visit. A reload or "back" skips the entrances.
+    (function (d) {
+      d.classList.add('js');
+      var seen; try { seen = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
+      if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (seen && nav && nav.type !== 'navigate') d.classList.add('still');
+    })(document.documentElement);
+  </script>
+  <!-- If the script can't load, the page goes back to showing everything at once. -->
+  <script src="js/site.js" defer blocking="render" onerror="document.documentElement.removeAttribute('class')"></script>
+</head>
+<body class="home">
+
+<!-- Shared drawings -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="m7 12.5 3.5 3.5L17 8.5"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="5" cy="19" r="2.5"/><path d="M7.5 5H12a4 4 0 0 1 4 4v3M7.5 19H12a4 4 0 0 0 4-4v-3"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0v5a5 5 0 0 1-10 0zM7 10h10M12 10v10M8 6 6 3M16 6l2-3M7 12H2M17 12h5M7 16l-4 3M17 16l4 3"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 30"><path d="M3 2v21l5.5-5 4 9 4-1.8-4-8.7H20z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="intro-cover" aria-hidden="true"><svg viewBox="0 0 600 300"><path id="signature" pathLength="1"/></svg></div>
+
+<header class="bar">
+  <a class="bar__home" href="#top" aria-label="Alok, back to top">A</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero dark" id="top" aria-labelledby="hero-title">
+    <h1 class="hero__title" id="hero-title">
+      <span class="line" style="--nudge:-.072em"><span data-drift="-.055">I build </span></span>
+      <span class="line" style="--nudge:-.072em"><span data-drift=".055">products </span></span>
+      <span class="line" style="--nudge:-.022em"><span data-drift="-.03">that think.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p>I'm Alok, an AI engineer working across chatbots, AI&nbsp;agents and automated workflows.</p>
+      <a class="cue" href="#why">Scroll for the full story <svg class="ico"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ======================================================= STATEMENT -->
+  <section class="why light" id="why" aria-labelledby="why-title">
+    <h2 class="why__title" id="why-title">
+      <span class="line"><span data-drift="-.37">From what </span></span>
+      <span class="line"><span data-drift=".424">people need </span></span>
+      <span class="line"><span data-drift="-.275">to what </span></span>
+      <span class="line"><span data-drift=".403">feels right.</span></span>
+    </h2>
+    <p class="why__text">I connect human intent, product behavior and the systems underneath.</p>
+    <div class="why__draw" aria-hidden="true">
+      <span style="--y:128;--x:330">Intent</span><span style="--y:418">Interaction</span><span style="--y:517">System</span>
+    </div>
+  </section>
+
+  <!-- ==================================================== CAPABILITIES -->
+  <section class="caps dark" id="capabilities" aria-labelledby="caps-title">
+    <h2 class="caps__title" id="caps-title">
+      <span class="line"><span data-drift="-.029">I design the experience. </span></span>
+      <span class="line"><span data-drift=".026">And the intelligence </span></span>
+      <span class="line line--signal"><span data-drift="-.011">behind it.</span></span>
+    </h2>
+    <!-- Five on each side of the ring. Each one fades in as the line passes it. -->
+    <div class="caps__lists">
+      <div class="caps__side caps__side--a">
+        <h3>Product design</h3>
+        <ul role="list">
+          <li><b>Product Strategy</b><span>Find the right problem to solve.</span></li>
+          <li><b>UX Research</b><span>Understand people before shaping solutions.</span></li>
+          <li><b>Interaction Design</b><span>Make every action feel clear and natural.</span></li>
+          <li><b>Design Systems</b><span>Build consistency that grows with the product.</span></li>
+          <li><b>Prototyping</b><span>Make ideas tangible. Test what matters.</span></li>
+        </ul>
+      </div>
+      <div class="caps__side caps__side--b">
+        <h3>AI systems</h3>
+        <ul role="list">
+          <li><b>AI Products</b><span>Turn intelligence into useful experiences.</span></li>
+          <li><b>Agentic Systems</b><span>Multi agent orchestration with clear roles and handoffs.</span></li>
+          <li><b>MCP</b><span>Connect models to the tools they need.</span></li>
+          <li><b>RAG</b><span>Ground responses in relevant knowledge.</span></li>
+          <li><b>Automation</b><span>Turn repeated work into reliable workflows.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== PROJECTS -->
+  <!-- Positions inside a scene: --x --y --w are on a 1440-wide page, --px --py --pw on a 390-wide phone. --r is the tilt. -->
+  <div id="projects">
+    <h2 class="sr-only">Projects</h2>
+
+    <!-- ------------------------------------------------- 01 Soultied -->
+    <article class="world light" id="soultied" aria-labelledby="p1" style="--ph:1250">
+      <p class="world__kicker">01 / Long-distance couples</p>
+      <p class="world__what">A shared pixel room for couples who live apart, run by 18 n8n workflows.</p>
+      <h3 class="world__title" id="p1" style="--y:452;--size:271;--py:520;--psize:72"><a href="work/soultied.html" tabindex="-1" data-view>Soultied</a></h3>
+      <p class="sr-only">Illustration: Gemini writes an invite, the invite passes a brand check and a consent check, a person approves it in Telegram, and the empty seat in the pixel room is taken.</p>
+
+      <div aria-hidden="true">
+        <div class="obj room" style="--x:92;--y:140;--w:388;--r:-2.5deg;--px:24;--py:230;--pw:214" data-swap="760">
+          <img src="img/soultied-waiting.png" width="624" height="520" alt="" loading="lazy">
+          <img class="room__after" src="img/soultied-together.png" width="624" height="520" alt="" loading="lazy">
+          <p class="mono"><span>Seat 2</span><span class="swap"><i>Empty</i><i>Taken</i></span></p>
+        </div>
+
+        <svg class="obj art" viewBox="0 0 220 150" style="--x:548;--y:196;--w:212;--r:-9deg;--px:250;--py:262;--pw:120">
+          <path class="paper" d="M3 3h214v144H3z"/><path d="M3 3l107 82L217 3M3 147l78-84M217 147l-78-84"/><path class="hot" d="M110 78c-7-12-24-5-18 8 4 8 18 17 18 17s14-9 18-17c6-13-11-20-18-8z"/>
+        </svg>
+
+        <div class="obj bubble bubble--black" style="--x:812;--y:176;--w:330;--px:120;--py:402;--pw:246">
+          <small>Invite / Gemini</small>
+          A little room with a fire and your seat saved next to mine.
+        </div>
+
+        <div class="obj strip" style="--x:924;--y:338;--w:426;--px:24;--py:640;--pw:342">
+          <span><svg class="ico"><use href="#i-tick"/></svg>Brand check</span><span><svg class="ico"><use href="#i-tick"/></svg>Consent check</span>
+        </div>
+
+        <div class="obj slip" style="--x:322;--y:632;--w:318;--r:5deg;--px:60;--py:722;--pw:250">
+          <p class="slip__head">Telegram / Approval</p>
+          <p>The draft failed the check twice. A person decides.</p>
+          <p class="slip__btns"><b>Approve</b><span>Edit</span><span>Reject</span></p>
+        </div>
+
+        <svg class="obj art mugs" viewBox="0 0 300 220" style="--x:962;--y:664;--w:290;--px:180;--py:940;--pw:186">
+          <path class="paper" d="M22 80h96v92a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22z"/><path d="M22 98H4v44a16 16 0 0 0 18 12M22 80h96M34 92h72"/>
+          <path d="M50 62c-12-14 12-22 0-40M74 62c-12-14 12-22 0-40M96 62c-12-14 12-22 0-40" class="thin"/>
+          <g class="mugs__two"><path class="paper" d="M166 80h96v92a22 22 0 0 1-22 22h-52a22 22 0 0 1-22-22z"/><path d="M262 98h18v44a16 16 0 0 1-18 12M178 92h72"/></g>
+          <path class="thin" d="M0 206h300"/>
+        </svg>
+
+        <div class="obj stats" style="--x:700;--y:872;--w:236;--px:24;--py:1030;--pw:136">
+          <p><b data-count="18">18</b><small>Workflows</small></p><p><b data-count="46">46</b><small>Checks passed</small></p>
+        </div>
+      </div>
+      <p class="world__note">Illustration</p>
+      <a class="world__link" href="work/soultied.html">Explore project<span class="sr-only">: Soultied</span> <svg class="ico"><use href="#i-out"/></svg></a>
+    </article>
+
+    <!-- ------------------------------------------------- 02 Swarm AI -->
+    <article class="world dark" id="swarm" aria-labelledby="p2" style="--ph:1240">
+      <p class="world__kicker">02 / Agent testing</p>
+      <p class="world__what">A swarm of AI users attacks your website and comes back with the bugs.</p>
+      <h3 class="world__title" id="p2" style="--y:176;--size:246;--py:232;--psize:66"><a href="work/swarm-ai.html" tabindex="-1" data-view>Swarm AI</a></h3>
+      <p class="sr-only">Illustration: Nemotron plans each agent's moves, rules take over if it fails, and three agents report bugs: a blank page after fast clicks, a page wider than a phone, and an order button that never comes back.</p>
+
+      <div aria-hidden="true">
+        <svg class="obj art art--faint" viewBox="0 0 1200 620" style="--x:120;--y:330;--w:1200;--px:-105;--py:400;--pw:600">
+          <path d="M1 1h1198v618H1zM1 44h1198M1 190h1198M400 190v429M800 190v429"/><circle cx="26" cy="22" r="6"/><circle cx="48" cy="22" r="6"/><circle cx="70" cy="22" r="6"/><path d="M110 14h420v17H110z"/>
+        </svg>
+
+        <div class="obj card" style="--x:88;--y:420;--w:262;--r:3deg;--px:18;--py:330;--pw:176">
+          <p class="card__head"><svg class="ico"><use href="#i-cursor"/></svg>Rage-clicker</p>
+          <p class="card__big">Blank page</p>
+          <p>Cannot read properties of undefined (reading 'sku')</p>
+          <p class="card__foot">High / Click four times, fast</p>
+        </div>
+        <div class="obj card" style="--x:204;--y:716;--w:250;--r:-4deg;--px:186;--py:372;--pw:184">
+          <p class="card__head"><svg class="ico"><use href="#i-cursor"/></svg>Phone user</p>
+          <p class="card__big">Too wide</p>
+          <p>613px of content on a 375px screen</p>
+          <p class="card__foot">Medium / Open it on a phone</p>
+        </div>
+        <div class="obj card" style="--x:1100;--y:440;--w:254;--r:-3deg;--px:18;--py:846;--pw:176">
+          <p class="card__head"><svg class="ico"><use href="#i-cursor"/></svg>Form-filler</p>
+          <p class="card__big">Stuck button</p>
+          <p>Order service responded 404</p>
+          <p class="card__foot">High / Place an order</p>
+        </div>
+        <div class="obj card" style="--x:1030;--y:716;--w:240;--r:5deg;--px:200;--py:876;--pw:170">
+          <p class="card__head"><svg class="ico"><use href="#i-cursor"/></svg>The rules</p>
+          <p class="card__num"><b data-count="9.4">9.4</b> of 12</p>
+          <p class="card__foot">Planted bugs found</p>
+        </div>
+
+        <div class="obj panel" style="--x:418;--y:388;--w:604;--px:24;--py:560;--pw:342">
+          <p class="panel__head"><b>Swarm AI</b><span>Four agents, 25 moves each.</span></p>
+          <p class="panel__row"><svg class="ico"><use href="#i-plan"/></svg><span>Nemotron plans each agent's next one to four moves.<small>Reads a short page summary</small></span></p>
+          <p class="panel__row"><svg class="ico"><use href="#i-rules"/></svg><span>Too slow, or junk back? The rules take over.<small>No model needed</small></span></p>
+          <p class="panel__row"><svg class="ico"><use href="#i-bug"/></svg><span>Each bug comes with steps to repeat it.<small>Screenshot and raw error</small></span></p>
+        </div>
+      </div>
+      <p class="world__note">Illustration</p>
+      <a class="world__link" href="work/swarm-ai.html">Explore project<span class="sr-only">: Swarm AI</span> <svg class="ico"><use href="#i-out"/></svg></a>
+    </article>
+
+    <!-- ----------------------------------------------- 03 Life Inbox -->
+    <article class="world light" id="life-inbox" aria-labelledby="p3" style="--ph:1280">
+      <p class="world__kicker">03 / Personal organiser</p>
+      <p class="world__what">Drop in notes, links, PDFs, photos and voice memos. It finds what you need to do.</p>
+      <h3 class="world__title" id="p3" style="--y:428;--size:232;--py:530;--psize:63"><a href="work/life-inbox.html" tabindex="-1" data-view>Life Inbox</a></h3>
+      <p class="sr-only">Illustration: three typed notes go in, only the new ones are read, and they come out as a dated to-do list and a calendar.</p>
+
+      <div aria-hidden="true">
+        <div class="obj note" style="--x:88;--y:168;--w:212;--r:-5deg;--px:20;--py:232;--pw:150">Call CA tomorrow about the advance tax calculation.</div>
+        <div class="obj note" style="--x:322;--y:226;--w:196;--r:4deg;--px:196;--py:226;--pw:150">Book dentist appointment for next week.</div>
+        <div class="obj note" style="--x:552;--y:160;--w:200;--r:-2deg;--px:100;--py:354;--pw:150">Pick up dry cleaning on the way home.</div>
+
+        <div class="obj strip strip--wide" style="--x:884;--y:262;--w:420;--px:60;--py:462;--pw:306">
+          <svg class="ico"><use href="#i-plan"/></svg><span>New notes only<small>Topic, title, date</small></span><svg class="ico"><use href="#i-tick"/></svg>
+        </div>
+
+        <svg class="obj art" viewBox="0 0 380 270" style="--x:64;--y:650;--w:372;--px:150;--py:1010;--pw:220">
+          <path class="paper" d="M70 120 112 18h190l14 102"/><path class="paper" d="M58 130 84 44h186l22 86"/><path d="M106 72h132M100 92h150M96 112h120" class="thin"/>
+          <path class="paper" d="M8 130h90l22 38h140l22-38h90l-18 128H26z"/><path d="M8 130 26 258M372 130l-18 128"/><path d="M150 206h80v22h-80z"/>
+        </svg>
+
+        <div class="obj sheet" style="--x:492;--y:600;--w:420;--px:24;--py:610;--pw:342">
+          <p class="sheet__head"><span>Coming up</span><span>Sorted by date</span></p>
+          <p class="sheet__row"><i></i><span>Call CA about advance tax<small>Money &amp; Admin / <mark>Tomorrow</mark></small></span></p>
+          <p class="sheet__row"><i></i><span>Book the dentist<small>Health / <mark>Next week</mark></small></span></p>
+          <p class="sheet__row"><i></i><span>Collect dry cleaning<small>Shopping &amp; Errands / No date</small></span></p>
+        </div>
+
+        <svg class="obj art" viewBox="0 0 280 260" style="--x:1010;--y:640;--w:262;--r:4deg;--px:236;--py:858;--pw:130">
+          <path class="paper" d="M4 24h272v232H4z"/><path d="M4 68h272M64 8v32M216 8v32"/>
+          <path class="thin" d="M43 68v188M82 68v188M121 68v188M160 68v188M199 68v188M238 68v188M4 115h272M4 162h272M4 209h272"/>
+          <circle class="hot" cx="140" cy="138" r="17"/><path class="hot" d="M205 186h66"/>
+        </svg>
+
+      </div>
+      <p class="world__note">Illustration</p>
+      <a class="world__link" href="work/life-inbox.html">Explore project<span class="sr-only">: Life Inbox</span> <svg class="ico"><use href="#i-out"/></svg></a>
+    </article>
+
+    <!-- ----------------------------------------------------- 04 Melo -->
+    <article class="world dark" id="melo" aria-labelledby="p4" style="--ph:1265">
+      <p class="world__kicker">04 / Music assistant</p>
+      <p class="world__what">A chatbot in a Spotify-style player. It looks songs up before it answers.</p>
+      <h3 class="world__title" id="p4" style="--y:352;--size:392;--py:500;--psize:124"><a href="work/melo.html" tabindex="-1" data-view>Melo</a></h3>
+      <p class="sr-only">Illustration: a question about a song goes to a read-only song database and a knowledge file, and the answer comes from n8n, or Claude if n8n is down, or built-in replies if both are.</p>
+
+      <div aria-hidden="true">
+        <svg class="obj art art--faint record" viewBox="0 0 700 700" style="--x:760;--y:160;--w:700;--px:90;--py:360;--pw:400">
+          <circle cx="350" cy="350" r="348"/><circle cx="350" cy="350" r="330"/><circle cx="350" cy="350" r="306"/><circle cx="350" cy="350" r="290"/><circle cx="350" cy="350" r="262"/><circle cx="350" cy="350" r="240"/><circle cx="350" cy="350" r="222"/><circle cx="350" cy="350" r="196"/><circle cx="350" cy="350" r="176"/><circle cx="350" cy="350" r="110"/><circle cx="350" cy="350" r="12"/><path d="M350 240v-64M350 524v-64"/>
+        </svg>
+
+        <div class="obj bubble" style="--x:96;--y:190;--w:262;--px:24;--py:226;--pw:210">Who sings Heeriye?</div>
+
+        <div class="obj card card--code" style="--x:468;--y:170;--w:344;--r:-3deg;--px:120;--py:306;--pw:246">
+          <p class="card__head">songs_db / Read-only</p>
+          <p class="code">SELECT name, artists, year<br>FROM songs<br>WHERE name ILIKE '%heeriye%'<br>LIMIT 10</p>
+          <p class="card__foot">About 400,000 songs</p>
+        </div>
+
+        <div class="obj slip slip--ivory" style="--x:986;--y:190;--w:310;--r:4deg;--px:24;--py:648;--pw:250">
+          <p class="slip__head">melo-knowledge.md</p>
+          <p>Heeriye is a song by <mark>Jasleen Royal, Arijit Singh</mark>. Released in 2023. Length: 3:15.</p>
+        </div>
+
+        <div class="obj panel panel--chat" style="--x:560;--y:700;--w:470;--px:24;--py:806;--pw:342">
+          <p class="panel__head"><b>Melo</b><span>Powered by n8n</span></p>
+          <p class="panel__say">Jasleen Royal and Arijit Singh. It came out in 2023 and runs 3:15.</p>
+          <p class="panel__note">Melo can make mistakes. Check important info.</p>
+        </div>
+
+        <ol class="obj chain" style="--x:96;--y:716;--w:300;--px:24;--py:1010;--pw:210">
+          <li>n8n<small>First</small></li><li>Claude<small>If n8n is down</small></li><li>Built-in replies<small>If both are</small></li>
+        </ol>
+      </div>
+      <p class="world__note">Illustration</p>
+      <a class="world__link" href="work/melo.html">Explore project<span class="sr-only">: Melo</span> <svg class="ico"><use href="#i-out"/></svg></a>
+    </article>
+  </div>
+
+  <!-- =========================================================== ABOUT -->
+  <section class="about light" id="about" aria-labelledby="about-title">
+    <div class="about__text">
+      <h2 class="about__title" id="about-title">
+        <span class="line"><span data-drift="-.03">I got curious </span></span>
+        <span class="line"><span data-drift=".024">and never </span></span>
+        <span class="line"><span data-drift="-.02">logged off.</span></span>
+      </h2>
+      <p class="about__lead">I've always been curious about computers, and that's how I ended up here. I'm from Bangalore, and I live in Gurugram while I do the Post Graduate Programme in Applied AI and Agentic Systems at Masters' Union, until December 2027.</p>
+      <p class="about__copy">Away from the screen I play badminton, cricket and basketball. I also draw, hike, and ride motorbikes and make content about it.</p>
+      <p class="about__copy">I'm looking for a job as an AI engineer or a forward deployed engineer.</p>
+      <h3 class="about__sub">Along the way</h3>
+      <ul class="about__wins" role="list">
+        <li><b>3rd place</b><span>Case Union, national, with <a href="work/soultied.html">Soultied</a></span></li>
+        <li><b>Top 7%</b><span>The Ken case competition, national</span></li>
+        <li><b>Gold</b><span>College badminton, singles and doubles</span></li>
+        <li><b>Vice president</b><span>Meta fraternity, Masters' Union</span></li>
+        <li><b>SQL</b><span>Intermediate, HackerRank</span></li>
+      </ul>
+      <div class="about__sign">
+        <p class="about__name">Alok.</p>
+        <p class="about__role">AI engineer.</p>
+      </div>
+    </div>
+    <div class="about__draw" role="img" aria-label="A badminton shuttlecock, drawn with one continuous orange line."></div>
+  </section>
+
+  <!-- ========================================================= CONTACT -->
+  <section class="contact dark" id="contact" aria-labelledby="contact-title">
+    <h2 class="contact__title" id="contact-title">
+      <span class="line"><span data-drift="-.012">That's me. </span></span>
+      <span class="line"><span data-drift=".016">Your serve.</span></span>
+    </h2>
+    <a class="contact__go" href="mailto:alokaekabote@gmail.com" data-talk>Write to me <svg class="ico"><use href="#i-out"/></svg></a>
+    <p class="contact__text">I'm open to AI engineer and forward deployed engineer roles. Tell me what you're working on.</p>
+    <div class="contact__knot js-only">
+      <button class="grip" type="button" aria-label="Swing the racket to open the message form"></button>
+      <span class="grip__hint" aria-hidden="true">Swing the racket</span>
+    </div>
+    <div class="contact__foot">
+      <a href="#top">Back to top <svg class="ico"><use href="#i-up"/></svg></a>
+      <ul role="list">
+        <li><a href="https://github.com/ALOKAE02">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/alokae">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- There is no form service: this fills in a message in the visitor's Gmail or mail app, and they press send there. -->
+<dialog class="talk" aria-labelledby="talk-title">
+  <button class="talk__close" type="button" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="talk__intro">
+    <h2 id="talk-title">Say <span>hello.</span></h2>
+    <p>Hiring, building something, or up for a game of badminton? I'd like to hear from you.</p>
+    <div class="talk__mail">
+      <a href="mailto:alokaekabote@gmail.com">alokaekabote<wbr>@gmail.com</a>
+      <button class="talk__copy" type="button" aria-label="Copy my email address">Copy</button>
+    </div>
+  </div>
+  <form class="talk__form">
+    <fieldset class="talk__about">
+      <legend>What's it about?</legend>
+      <label><input type="radio" name="about" value="A role" checked><span>A role</span></label>
+      <label><input type="radio" name="about" value="A project"><span>A project</span></label>
+      <label><input type="radio" name="about" value="Hello"><span>Just hello</span></label>
+    </fieldset>
+    <label class="talk__field">Your name <input name="name" autocomplete="name" required maxlength="80" aria-describedby="err-name"><small id="err-name"></small></label>
+    <label class="talk__field">Message <textarea name="message" rows="4" required maxlength="3000" placeholder="What are you working on?" aria-describedby="err-message"></textarea><small id="err-message"></small></label>
+    <div class="talk__end">
+      <button class="talk__send" type="submit" value="gmail">Send with Gmail <svg class="ico"><use href="#i-out"/></svg></button>
+      <button class="talk__app" type="submit" value="app">Use my mail app</button>
+    </div>
+    <div class="talk__after">
+      <p class="talk__note" role="status">Either one opens a message to me, already filled in. You press send there.</p>
+      <button class="talk__text" type="button" hidden>Copy my message</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

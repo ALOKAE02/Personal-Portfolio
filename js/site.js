@@ -233,7 +233,7 @@
       // The page opens with the line drawn as far as the squiggle. The last leg follows the scroll.
       const open = Math.min(innerHeight * .7, H.h * .9) - .6, all = legs.slice(0, -1).reduce((n, l) => n + size(l.p), 0);
       dot = legs[0].p[0]; let done = 0;
-      legs.forEach((l, i) => { done += size(l.p); add(l.c, l.p[0], l.p.at(-1), i === legs.length - 1 ? l.p.at(-1)[1] : open * done / all, { front: !!HERO[i]?.over, pin: i < legs.length - 1 }); });
+      legs.forEach((l, i) => { done += size(l.p); add(l.c, l.p[0], l.p.at(-1), i === legs.length - 1 ? l.p.at(-1)[1] : open * done / all, { front: !!HERO[i]?.over, pin: i < legs.length - 1, cased: i === 3 }); });
       hero = { shape, count: legs.length, was: '0,0,0', dx: [0, 0, 0], long: (HERO.at(-1).p.at(-1)[1] - HERO.at(-1).p[HANG][1]) * em };
     }
 
@@ -349,8 +349,9 @@
   function build() {
     back?.remove(); front?.remove(); marks = []; rows = []; dot = null; knot = null;
     back = svg('svg', { class: 'thread', 'aria-hidden': 'true', width: 1, height: 1 }); front = svg('svg', { class: 'thread thread--front', 'aria-hidden': 'true', width: 1, height: 1 });
-    runs = (home ? plot() : rail()).map(r => { const e = svg('path', { d: r.d }, r.front ? front : back); const len = e.getTotalLength(); e.style.strokeDasharray = `${len} ${len + 4}`;
-      return { ...r, e, len, p: -1 };
+    runs = (home ? plot() : rail()).map(r => { const under = r.cased ? svg('path', { d: r.d, class: 'case' }, front) : null; // a dark edge, so the thread shows where it crosses the orange word
+      const e = svg('path', { d: r.d }, r.front ? front : back); const len = e.getTotalLength(); for (const x of [e, under]) if (x) x.style.strokeDasharray = `${len} ${len + 4}`;
+      return { ...r, e, under, len, p: -1 };
     });
     const line = runs.filter(r => !r.side), ring = runs.find(r => r.ring); now = pace(line);
     // The dots and words round the ring wait for the line itself, so note how far round each one is
@@ -376,7 +377,7 @@
     let tip = null, twin = null; const drawn = now(T), ring = runs.find(r => r.ring), part = r => clamp((drawn - r.start) / r.size), about = ring ? part(ring) : 0;
     for (const r of runs) {
       let p = r.side ? about : part(r); if (p > .9995) p = 1;
-      if (p !== r.p) { r.p = p; r.e.style.strokeDashoffset = r.len * (1 - p); r.e.style.visibility = p ? 'visible' : 'hidden'; }
+      if (p !== r.p) { r.p = p; for (const x of [r.e, r.under]) if (x) { x.style.strokeDashoffset = r.len * (1 - p); x.style.visibility = p ? 'visible' : 'hidden'; } }
       if (p > 0 && p < 1) r.side ? twin = r : tip = r;
     }
     const show = (g, r) => { g.style.display = r ? '' : 'none'; if (r) spot(g, r.e.getPointAtLength(r.len * r.p)); };
@@ -390,7 +391,7 @@
   const drift = $$('[data-drift]'), objs = $$('.obj'), lines = $$('.why__title,.caps__title,.about__title,.contact__title,.rise');
   const swaps = $$('[data-swap]');
   // Draw the headline's thread again, from one leg onwards
-  const redraw = first => { hero.shape(hero.dx).forEach((l, i) => { if (i < first) return; const r = runs[i]; r.e.setAttribute('d', M(l.p[0]) + l.c); r.len = r.e.getTotalLength(); r.e.style.strokeDasharray = `${r.len} ${r.len + 4}`; r.p = -1; }); paint(); };
+  const redraw = first => { hero.shape(hero.dx).forEach((l, i) => { if (i < first) return; const r = runs[i]; const d = M(l.p[0]) + l.c; r.e.setAttribute('d', d); r.len = r.e.getTotalLength(); r.under?.setAttribute('d', d); for (const x of [r.e, r.under]) if (x) x.style.strokeDasharray = `${r.len} ${r.len + 4}`; r.p = -1; }); paint(); };
   // The headline's changing word: each one slides up and pushes the last one out, then waits
   const turn = () => {
     const box = $('.words'); if (!box) return; const all = [box.firstElementChild]; let i = 0, over = false, wait;

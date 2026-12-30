@@ -60,6 +60,7 @@ html.js{scroll-behavior:auto} /* js/site.js glides to links on the same page, an
 .thread{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:10}
 .thread--front{z-index:20}
 .thread path{fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thread .case{stroke:var(--black);stroke-width:clamp(4.5px,.62vw,10px);stroke-linecap:butt}
 .thread .dot{fill:var(--signal)}
 .thread .ring{fill:none;stroke:var(--signal);stroke-width:2}
 .thread .mark{opacity:0;transition:opacity .4s}
@@ -90,7 +91,7 @@ h1,h2{text-transform:uppercase}
 .hero{position:relative;min-height:max(100svh,36rem);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(6.5rem,15vh,9rem) var(--pad) 2.4rem;overflow-x:clip}
 .hero__title{position:relative;z-index:20;margin-block:auto;font-size:min(15.4vw,29svh,34svh - 3.2rem);font-weight:800;line-height:.78;letter-spacing:-.093em}
 .hero__title .line{margin-left:var(--nudge,0)} /* lines the first letters up with the text below */
-.words{display:inline-block;position:relative;clip-path:inset(.01em -.2em .038em -.1em)} /* the window the words slide through */
+.words{color:var(--signal);display:inline-block;position:relative;clip-path:inset(.01em -.2em .038em -.1em)} /* the window the words slide through */
 .words>span{display:inline-block}
 .words>[aria-hidden]{position:absolute;left:0;top:0;opacity:0}
 .hero__foot{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;font-family:var(--mono);padding-top:1.5rem}
